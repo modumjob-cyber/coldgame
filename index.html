@@ -1222,7 +1222,6 @@ function snowSound(i=0){
   crystal(bx,by,Math.min(magic.w*.18,85),.03);
   burst(bx,by,12,48);burst(bx,by,38,95,.78);snowSound()
  });
- document.addEventListener('pointermove',e=>{wind=Math.max(-36,Math.min(36,wind+(e.movementX||0)*.05))},{passive:true});
  function step(ms){
   if(document.hidden||reduced.matches)return;
   if(ms-last>1000/48){
