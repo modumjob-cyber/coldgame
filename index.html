@@ -831,7 +831,7 @@ async function submit(e){
  const form=e.currentTarget;
  const button=form.querySelector('button[type="submit"]');
  const label=button.textContent;
- if(registering){button.disabled=true;button.textContent='Создаём аккаунт…'}
+ button.disabled=true;button.textContent=registering?'Создаём аккаунт…':'Входим…';
  busy=true;
  try{
   const data=await rpc(mode,{uid,network,gender,password});
@@ -1365,6 +1365,7 @@ function outcomeMarkup(){
  <div class="final-buttons"><button class="primary" data-action="finish">На главную</button></div></div>`
 }
 async function selectOne(i){
+ if(phase==='saving'||phase==='opening'){notice('Подождите, карточка открывается…');return}
  if(phase!=='choose'||!Number.isInteger(i)||i<0||i>2)return;
  phase='saving';
  const type=current,actionId=board.querySelector('.deck'),slot=order[i];
